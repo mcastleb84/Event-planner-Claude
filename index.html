@@ -171,8 +171,6 @@ footer a{color:inherit;font-weight:700}
 .cmt{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
 .cmt:last-child{border-bottom:0}
 .cmt .tag{margin:0 0 0 6px;vertical-align:middle}
-.agebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:var(--ink);color:var(--surface);padding:10px 14px;font-size:14px;text-align:center}
-.agebar .btn{padding:8px 14px;font-size:14px}
 .legal{display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.55}
 .legal h3{font-size:18px;margin-top:8px}
 .legal ul{margin:0;padding-left:20px}
@@ -233,7 +231,6 @@ body.has-photo:not(.themed) .wrap > section > h1,body.has-photo:not(.themed) .le
   <button class="ghost pill" type="button" id="review-btn" hidden>Review <span class="badge" id="review-count">0</span></button>
   <button class="ghost pill" type="button" id="acct-open" aria-controls="acct">Sign in</button>
 </header>
-<div class="agebar" id="agebar" hidden role="region" aria-label="Age notice"><span>This site lists cigar events for adults <b>21 and over</b>.</span><button class="btn" type="button" id="age-ok">I'm 21 or older</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="pe" id="pe" hidden>
   <div class="pe-box" role="dialog" aria-modal="true" aria-labelledby="pe-h">
@@ -295,7 +292,7 @@ body.has-photo:not(.themed) .wrap > section > h1,body.has-photo:not(.themed) .le
         <label class="full check" id="a-opt-wrap" hidden><input id="a-opt" type="checkbox"> Email me when new events come up that match my saved searches</label>
         <div class="err full" id="a-err" role="alert"></div>
         <div class="full"><button class="btn" type="submit" id="a-submit" style="width:100%">Create profile</button></div>
-        <p class="full note" id="a-agree" style="margin-top:-4px">By creating a profile you confirm you're 21 or older and agree to the <a href="#terms">privacy policy and terms</a>.</p>
+        <p class="full note" id="a-agree" style="margin-top:-4px">By creating a profile you agree to the <a href="#terms">privacy policy and terms</a>.</p>
         <div class="full" id="a-forgot-wrap" hidden><button type="button" class="linkbtn" id="a-forgot">Forgot your password?</button><p class="ok" id="a-forgot-note" role="status" style="margin:4px 0 0"></p></div>
       </form>
     </div>
@@ -385,9 +382,13 @@ body.has-photo:not(.themed) .wrap > section > h1,body.has-photo:not(.themed) .le
         <div><label for="f-time">Start time</label><input id="f-time" type="time"></div>
         <div><label for="f-end">End time (optional)</label><input id="f-end" type="time"></div>
         <div><label for="f-type">Type</label>
-          <select id="f-type"><option>Lounge night</option><option>Tasting / pairing</option><option>Cigar rolling</option><option>Private party</option><option>Corporate event</option><option>Wedding / celebration</option><option>Class / workshop</option><option>Other</option></select></div>
+          <select id="f-type"><option>Lounge night</option><option>Tasting / pairing</option><option>Cigar rolling</option><option>Drinks / bar night</option><option>Strip club / adult entertainment</option><option>Private party</option><option>Corporate event</option><option>Wedding / celebration</option><option>Class / workshop</option><option>Other</option></select></div>
         <div><label for="f-price">Price</label><input id="f-price" maxlength="60" placeholder="Free, $25, or $40 at the door"></div>
-        <div class="full"><label for="f-desc">About this event</label><textarea id="f-desc" maxlength="4000" placeholder="What's happening, what's included, dress code, age limit"></textarea></div>
+        <div class="full"><label for="f-age">Age requirement</label>
+          <select id="f-age"><option value="">No age requirement</option><option value="18">18 and over</option><option value="19">19 and over</option><option value="21">21 and over</option><option value="25">25 and over</option><option value="other">Other age</option></select>
+          <div id="f-age-other" style="margin-top:8px" hidden><label for="f-age-n">Minimum age</label><input id="f-age-n" inputmode="numeric" maxlength="2" placeholder="30" autocomplete="off"></div>
+          <div class="note" id="f-age-hint" style="margin-top:4px" hidden>Events like this usually have an age requirement. Pick the one that fits yours.</div></div>
+        <div class="full"><label for="f-desc">About this event</label><textarea id="f-desc" maxlength="3960" placeholder="What's happening, what's included, dress code"></textarea></div>
         <div class="sec">Location</div>
         <div class="full"><label for="f-place">Venue name</label><input id="f-place" maxlength="120" placeholder="Smoke and Oak Lounge" autocomplete="off"></div>
         <div class="full" style="position:relative"><label for="f-addr">Street address</label><input id="f-addr" maxlength="160" placeholder="Start typing an address" autocomplete="off"></div>
@@ -462,7 +463,7 @@ body.has-photo:not(.themed) .wrap > section > h1,body.has-photo:not(.themed) .le
           </div>
         </div>
       </div>
-      <p class="note">Your event goes live right away. Only post real events for adults 21 and over that follow the <a href="#terms">terms</a>. You handle your own ticket payments.</p>
+      <p class="note">Your event goes live right away. Only post real events that follow the <a href="#terms">terms</a>. You handle your own ticket payments.</p>
       <div class="err" id="f-err" role="alert"></div>
       <div class="row"><button class="ghost" type="button" id="f-preview-btn">Preview</button><button class="btn" type="submit" id="f-save">Publish event</button></div>
     </form>
@@ -499,10 +500,10 @@ body.has-photo:not(.themed) .wrap > section > h1,body.has-photo:not(.themed) .le
   <section id="v-terms" hidden class="card legal">
     <div><button class="ghost" type="button" data-go="">← All events</button></div>
     <h2>Privacy policy and terms</h2>
-    <p class="note">Last updated <span id="terms-date">November 14, 2026</span></p>
-    <p><b><span data-site-name>This site</span></b> is a free community listing of cigar events. By using it, you agree to these terms.</p>
+    <p class="note">Last updated <span id="terms-date">December 29, 2026</span></p>
+    <p><b><span data-site-name>This site</span></b> is a free community listing of events. By using it, you agree to these terms.</p>
     <h3>Who can use it</h3>
-    <ul><li>You must be 21 or older to create a profile, post an event or buy tickets.</li><li>Events listed here are for adults 21 and over.</li></ul>
+    <ul><li>You must be at least 13 to create a profile.</li><li>Some events have an age requirement set by the host. It's shown on the event. You must meet it to attend, and the host may check your ID.</li></ul>
     <h3>What we collect</h3>
     <ul>
       <li><b>Profiles:</b> your name, email and password (the password is stored securely by our login provider, Supabase, and we can't see it).</li>
@@ -521,18 +522,18 @@ body.has-photo:not(.themed) .wrap > section > h1,body.has-photo:not(.themed) .le
     <h3>Rules for posts and comments</h3>
     <ul>
       <li>Only post real events with a real date and place, and only post photos you have the right to use.</li>
-      <li>No hate, harassment, adult or illegal content, spam, scams or misleading prices.</li>
+      <li>No hate, harassment, sexually explicit or illegal content, spam, scams or misleading prices.</li>
       <li>We may hide or remove any post, comment or profile that breaks these rules, without notice. Use "Report this event" on any event page to tell us about a problem.</li>
     </ul>
     <h3>Your choices</h3>
     <ul><li>You can edit or delete your events and comments at any time.</li><li>You can remove your profile from your profile page. That deletes your saved events, saved searches and comments.</li><li>To ask for a copy of your information or have it deleted, <span id="terms-contact">contact the site owner</span>.</li></ul>
     <h3>No guarantees</h3>
-    <p>The site is provided as is. We aren't responsible for events, hosts, payments or anything that happens at an event. Hosts are responsible for following local laws, including age and tobacco rules.</p>
+    <p>The site is provided as is. We aren't responsible for events, hosts, payments or anything that happens at an event. Hosts are responsible for setting the right age requirement and following local laws, including age, alcohol and tobacco rules.</p>
     <p>We may update these terms. The date at the top shows the latest version.</p>
   </section>
 
   <p class="note" id="status" role="status"></p>
-  <footer>For adults 21 and over · <a href="#terms">Privacy and terms</a><br>Address search © OpenStreetMap contributors</footer>
+  <footer><a href="#terms">Privacy and terms</a><br>Address search © OpenStreetMap contributors</footer>
 </main>
 
 <script src="config.js"></script>
@@ -751,7 +752,7 @@ if (PREVIEW && !dLoad()) {
     admins: ["me"],
     site: { title: "" },
     events: [
-      { ...base, id: "pv1", host_id: "me", host_name: "Alex Morgan", title: "Cigar and Bourbon Pairing Night", event_type: "Tasting / pairing", date: day(5), time: "19:30", price: "$40", tickets_on: true, ticket_price: 40, ticket_limit: 50, ticket_link: "https://square.link/u/example", pay_options: { card: "https://square.link/u/example", cashapp: "SmokeAndOak", door: true }, in_banner: true, description: "Four cigar and bourbon pairings with live jazz.\nDress code: smart casual. 21 and over.", location: "Smoke and Oak Lounge", address: "1450 Peachtree St NE", city: "Atlanta", state: "GA", zip: "30309", contact: "@smokeandoak", reviewed: true, files: [{ name: "flyer.svg", type: "image/svg+xml", size: 2000, url: svgFlyer("#8A4B22", "#FFFFFF", "Pairing Night", "Bourbon + Cigars"), path: "" }] },
+      { ...base, id: "pv1", host_id: "me", host_name: "Alex Morgan", title: "Cigar and Bourbon Pairing Night", event_type: "Tasting / pairing", date: day(5), time: "19:30", price: "$40", tickets_on: true, ticket_price: 40, ticket_limit: 50, ticket_link: "https://square.link/u/example", pay_options: { card: "https://square.link/u/example", cashapp: "SmokeAndOak", door: true }, in_banner: true, description: "Four cigar and bourbon pairings with live jazz.\nDress code: smart casual.\n\nAge requirement: 21+", location: "Smoke and Oak Lounge", address: "1450 Peachtree St NE", city: "Atlanta", state: "GA", zip: "30309", contact: "@smokeandoak", reviewed: true, files: [{ name: "flyer.svg", type: "image/svg+xml", size: 2000, url: svgFlyer("#8A4B22", "#FFFFFF", "Pairing Night", "Bourbon + Cigars"), path: "" }] },
       { ...base, id: "pv2", host_id: "jo", host_name: "Jordan Blake", title: "Beginner Cigar Rolling Class", event_type: "Class / workshop", date: day(12), time: "14:00", price: "$25", tickets_on: true, ticket_price: 25, ticket_limit: 12, ticket_link: "", in_banner: true, description: "Learn to roll your own cigar with a master roller. All materials included.", location: "Decatur Square Hall", address: "220 Ponce de Leon Ave", city: "Decatur", state: "GA", zip: "30030", contact: "jordan@example.com", reviewed: false, files: [{ name: "class.svg", type: "image/svg+xml", size: 2000, url: svgFlyer("#2F6B3A", "#FFFFFF", "Rolling Class", "Saturday 2 PM"), path: "" }] },
       { ...base, id: "pv3", host_id: "jo", host_name: "Jordan Blake", title: "Rooftop Lounge Night", event_type: "Lounge night", date: day(20), time: "20:00", price: "Free", description: "Relaxed night on the roof. Bring your own cigars.", location: "Midtown Rooftop", address: "", city: "Atlanta", state: "GA", zip: "30308", reviewed: true, files: [] }
     ],
@@ -801,6 +802,12 @@ const eventLink = e => location.href.split("#")[0].split("?")[0] + "#event-" + e
 const PENCIL = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
 const NAV_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>';
 const HEART = on => `<svg viewBox="0 0 24 24" width="18" height="18" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>`;
+/* The host's age requirement is kept as the last line of the description, so it needs no database change. */
+const AGE_RE = /\s*Age requirement: (\d{1,2})\+\s*$/;
+const ageOf = e => { const m = String(e && e.description || "").match(AGE_RE); return m ? +m[1] : 0; };
+const descOf = e => String(e && e.description || "").replace(AGE_RE, "");
+const withAge = (d, n) => { d = d.replace(AGE_RE, ""); return n ? (d ? d + "\n\n" : "") + "Age requirement: " + n + "+" : d; };
+const ageTag = e => ageOf(e) ? `<span class="tag wait">${ageOf(e)}+</span>` : "";
 function locMatch(e, q){ const hay = [e.title, e.event_type, e.host_name, e.location, e.address, e.city, e.state, e.zip].join(" ").toLowerCase(); return q.split(/[\s,]+/).filter(Boolean).every(w => hay.includes(w)); }
 const setStatus = t => $("status").textContent = t || "";
 const money = n => "$" + (Number(n) || 0).toFixed(2).replace(/\.00$/, "");
@@ -1112,7 +1119,7 @@ function card(e){
       <p class="meta"><b>${esc(longDate(e.date))}</b> · ${esc(whenTime(e))}</p>
       ${place ? `<p class="meta">${esc(place)}</p>` : ""}
       ${e.host_name ? `<p class="meta">Hosted by ${esc(e.host_name)}</p>` : ""}
-      ${e.status === "cancelled" ? '<span class="tag cx">Cancelled</span>' : ""}${e.event_type ? `<span class="tag">${esc(e.event_type)}</span>` : ""}${e.price ? `<span class="tag">${esc(e.price)}</span>` : ""}${e.tickets_on ? `<span class="tag ok">Tickets ${Number(e.ticket_price) ? esc(money(e.ticket_price)) : "free"}</span>` : ""}
+      ${e.status === "cancelled" ? '<span class="tag cx">Cancelled</span>' : ""}${ageTag(e)}${e.event_type ? `<span class="tag">${esc(e.event_type)}</span>` : ""}${e.price ? `<span class="tag">${esc(e.price)}</span>` : ""}${e.tickets_on ? `<span class="tag ok">Tickets ${Number(e.ticket_price) ? esc(money(e.ticket_price)) : "free"}</span>` : ""}
       <div class="row">
         <button type="button" class="ghost ${saved ? "saved" : ""}" data-save="${esc(e.id)}" aria-pressed="${saved}">${HEART(saved)}${saved ? "Saved" : "Save"}</button>
         ${fa ? `<a class="ghost" href="${navUrl(e)}" target="_blank" rel="noopener">${NAV_SVG}Navigate</a>` : ""}
@@ -1209,7 +1216,7 @@ function detailHTML(e, pv){
     ${imgs.length ? `<a class="cover" href="${esc(imgs[0].url)}" target="_blank" rel="noopener"><img src="${esc(imgs[0].url)}" alt="${esc(imgs[0].name || "Flyer for " + e.title)}"></a>` : ""}
     <div><h2 style="font-size:28px;${hostText(e, "#ffffff", 3)}">${esc(e.title)}</h2>
       <p class="meta" style="font-size:16px"><b>${esc(longDate(e.date))}</b> · ${esc(whenTime(e))}</p>
-      ${e.status === "cancelled" ? '<span class="tag cx">Cancelled</span>' : ""}${e.event_type ? `<span class="tag">${esc(e.event_type)}</span>` : ""}${e.price ? `<span class="tag">${esc(e.price)}</span>` : ""}</div>
+      ${e.status === "cancelled" ? '<span class="tag cx">Cancelled</span>' : ""}${ageTag(e)}${e.event_type ? `<span class="tag">${esc(e.event_type)}</span>` : ""}${e.price ? `<span class="tag">${esc(e.price)}</span>` : ""}</div>
     ${pv ? (e.tickets_on ? `<div class="tix"><div class="row between"><h3>Tickets</h3><span class="tixprice">${price ? esc(money(price)) : "Free"}<small> ${price ? "each" : ""}</small></span></div>
       ${e.ticket_limit ? `<p class="meta" style="margin:-6px 0 0"><b>${esc(e.ticket_limit)} left</b></p>` : ""}${price ? `<p class="meta" style="margin:-6px 0 0">Pay with: ${esc(payList(payOpts(e)).join(" · "))}</p>` : ""}
       <span class="btn" style="width:100%">${price ? "Get tickets" : "Reserve free tickets"}</span></div>` : "") : '<div id="ev-tix" hidden></div>'}
@@ -1222,8 +1229,9 @@ function detailHTML(e, pv){
     </div>
     ${pv ? "" : `<div id="ev-sharebox" ${JUST_POSTED === e.id ? "" : "hidden"}>${shareBox(e, JUST_POSTED === e.id)}</div>`}
     ${imgs.length > 1 ? `<div class="gallery">${imgs.slice(1).map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="${esc(f.name || "Event photo")}" loading="lazy"></a>`).join("")}</div>` : ""}
-    ${e.description ? `<p class="desc" style="${hostText(e, "#ffffff", 4.5)}">${esc(e.description)}</p>` : ""}
+    ${descOf(e) ? `<p class="desc" style="${hostText(e, "#ffffff", 4.5)}">${esc(descOf(e))}</p>` : ""}
     <dl class="kv">
+      ${ageOf(e) ? `<dt>Age</dt><dd>${ageOf(e)} and over. Bring a valid ID.</dd>` : ""}
       ${fa ? `<dt>Where</dt><dd>${esc(fa)}</dd>` : ""}
       ${e.host_name ? `<dt>Host</dt><dd>${esc(e.host_name)}</dd>` : ""}
       ${e.contact ? `<dt>Contact</dt><dd style="user-select:all">${esc(e.contact)}</dd>` : ""}
@@ -1237,7 +1245,7 @@ function detailHTML(e, pv){
     ${pv ? '<p class="note" style="border-top:1px solid var(--line);padding-top:14px">Comments will show here once your event is live.</p>' : '<section id="ev-comments" style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px" aria-labelledby="cmt-h"></section>'}
     ${pv || mine ? "" : `<div id="ev-report"><button type="button" class="linkbtn" id="rp-open" aria-expanded="false" aria-controls="rp-form">Report this event</button>
       <form id="rp-form" hidden novalidate class="fields" style="margin-top:8px">
-        <div class="full"><label for="rp-reason">What's wrong?</label><select id="rp-reason"><option value="">Pick one</option><option>Scam or fake event</option><option>Wrong date, place or price</option><option>Hate, harassment or adult content</option><option>Illegal or unsafe</option><option>Spam</option><option>Something else</option></select></div>
+        <div class="full"><label for="rp-reason">What's wrong?</label><select id="rp-reason"><option value="">Pick one</option><option>Scam or fake event</option><option>Wrong date, place or price</option><option>Hate, harassment or sexually explicit content</option><option>Illegal or unsafe</option><option>Spam</option><option>Something else</option></select></div>
         <div class="full"><label for="rp-details">Details (optional)</label><textarea id="rp-details" maxlength="1000" rows="3" placeholder="Tell us what you saw"></textarea></div>
         ${USER ? "" : '<div class="full"><label for="rp-email">Your email (optional)</label><input id="rp-email" type="email" maxlength="160" autocomplete="email" placeholder="So we can follow up"></div>'}
         <div class="err full" id="rp-err" role="alert"></div>
@@ -1319,6 +1327,7 @@ async function renderTicketBox(e){
       <div><label for="tix-qty">How many</label><div class="qty"><button type="button" class="ghost" data-q="-1" aria-label="One less">−</button><input id="tix-qty" inputmode="numeric" value="1" maxlength="2"><button type="button" class="ghost" data-q="1" aria-label="One more">+</button></div></div>
       <div><label for="tix-name">Name on the tickets</label><input id="tix-name" maxlength="120" autocomplete="name" value="${esc(PROFILE && PROFILE.name || "")}" placeholder="Your name"></div>
       ${USER ? "" : '<div class="full"><label for="tix-email">Your email</label><input id="tix-email" type="email" maxlength="160" autocomplete="email" inputmode="email" placeholder="you@email.com" required><div class="note" style="margin-top:4px">Needed so the host can send you your receipt and any updates about the event.</div></div>'}
+      ${ageOf(e) ? `<p class="full note" style="margin:0">This event is for ages <b>${ageOf(e)} and over</b>. Bring a valid ID.</p>` : ""}
       <p class="full meta" style="margin:0">Total <b id="tix-total">${esc(money(price))}</b></p>
       <div class="err full" id="tix-err" role="alert"></div>
       <div class="full"><button class="btn" type="submit" id="tix-buy" style="width:100%">${mineT.length ? "Get more tickets" : price ? (onlinePay ? "Get tickets and pay" : "Get tickets") : "Reserve free tickets"}</button></div>
@@ -1487,6 +1496,8 @@ function openForm(e){
   $("post-pv").hidden = true; $("ev-form").hidden = false;
   Object.entries(FF).forEach(([k, id]) => { const el = $(id); const v = e ? e[k] : ""; if (el.tagName === "SELECT") el.value = v || el.options[0].value; else el.value = v || ""; });
   $("f-date").min = todayIso;
+  const ag = e ? ageOf(e) : 0, agStd = !ag || !![...$("f-age").options].find(o => o.value === String(ag));
+  $("f-desc").value = e ? descOf(e) : ""; $("f-age").value = !ag ? "" : agStd ? String(ag) : "other"; $("f-age-n").value = agStd ? "" : ag; ageUi();
   $("f-banner").checked = !e || e.in_banner !== false;
   $("f-tix").checked = !!(e && e.tickets_on); $("f-tix-box").hidden = !$("f-tix").checked;
   $("f-tprice").value = e && e.ticket_price != null ? String(Number(e.ticket_price)) : "";
@@ -1523,6 +1534,15 @@ function openForm(e){
   updateNav();
 }
 $("f-use-square").addEventListener("click", () => { $("f-tlink").value = safeLink(CFG.SQUARE_LINK); $("f-err").textContent = ""; toast("Your Square link is filled in."); });
+const AGE_TYPES = ["Lounge night", "Tasting / pairing", "Cigar rolling", "Drinks / bar night", "Strip club / adult entertainment"];
+const AGE_WORDS = /\b(cigars?|tobacco|hookah|smok(e|ing)|vape|drinks?|drinking|beers?|wine|bourbon|whiske?y|tequila|vodka|cocktails?|liquor|alcohol|bar|brewery|night ?club|strip ?club|strippers?|burlesque|casino|gambling|cannabis)\b/i;
+function ageUi(){
+  $("f-age-other").hidden = $("f-age").value !== "other";
+  $("f-age-hint").hidden = !!$("f-age").value || !(AGE_TYPES.includes($("f-type").value) || AGE_WORDS.test($("f-title").value + " " + $("f-desc").value));
+}
+["f-type", "f-title", "f-desc"].forEach(id => $(id).addEventListener("input", ageUi));
+$("f-age").addEventListener("change", () => { ageUi(); $("f-err").textContent = ""; if ($("f-age").value === "other") $("f-age-n").focus(); });
+$("f-age-n").addEventListener("input", () => $("f-err").textContent = "");
 function payToggle(c){ const box = c.closest("label").nextElementSibling; if (box && box.classList.contains("payin")) box.hidden = !c.checked; }
 document.querySelectorAll("[data-pay]").forEach(c => c.addEventListener("change", () => { payToggle(c); $("f-err").textContent = ""; const box = c.closest("label").nextElementSibling; if (c.checked && box && box.classList.contains("payin")) box.querySelector("input").focus(); }));
 $("form-cancel").addEventListener("click", () => history.length > 1 ? history.back() : go(""));
@@ -1542,6 +1562,9 @@ function readForm(){
   if (v.state && !/^[A-Z]{2}$/.test(v.state)) return err("Use the 2-letter state code, like GA.", "f-state");
   if (v.zip && !/^\d{5}(-\d{4})?$/.test(v.zip)) return err("ZIP code should be 5 digits.", "f-zip");
   if (!v.location && !v.address && !v.city) return err("Add where it's happening: a venue, address or city.", "f-place");
+  let age = $("f-age").value;
+  if (age === "other") { age = $("f-age-n").value.trim(); if (!/^\d{1,2}$/.test(age) || +age < 1) return err("Enter the minimum age, like 30.", "f-age-n"); }
+  v.description = withAge(v.description, +age || 0);
   v.in_banner = $("f-banner").checked;
   v.tickets_on = $("f-tix").checked;
   const tp = $("f-tprice").value.trim().replace(/^\$/, ""), tl = $("f-tlimit").value.trim(), tk = $("f-tlink").value.trim();
@@ -1612,6 +1635,7 @@ $("ev-form").addEventListener("submit", async ev => {
         const m0 = String(e0 && e0.message || "");
         if (/\b(lat|lng)\b/.test(m0) && ("lat" in row || "lng" in row)) { const { lat, lng, ...rest } = row; return await saveRow(rest); }
         if (/end_time/.test(m0)) { noEnd = true; const { end_time, ...rest } = row; return await saveRow(rest); }
+        if (/event_type/.test(m0) && row.event_type !== "Other") return await saveRow({ ...row, event_type: "Other" });
         if (/theme/.test(m0)) { noTheme = true; const { theme, ...rest } = row; return await saveRow(rest); }
         throw e0;
       }
@@ -1706,7 +1730,7 @@ function renderLook(){
 }
 function renderPreview(){
   const t = formTheme();
-  const fake = { id: "preview", title: $("f-title").value.trim() || "Your event name", date: $("f-date").value || todayIso, time: $("f-time").value, end_time: $("f-end").value, event_type: $("f-type").value, price: $("f-price").value.trim(),
+  const fake = { id: "preview", title: $("f-title").value.trim() || "Your event name", date: $("f-date").value || todayIso, time: $("f-time").value, end_time: $("f-end").value, event_type: $("f-type").value, description: withAge("", +($("f-age").value === "other" ? $("f-age-n").value : $("f-age").value) || 0), price: $("f-price").value.trim(),
     location: $("f-place").value.trim(), city: $("f-city").value.trim(), state: $("f-state").value.trim().toUpperCase(), host_name: (PROFILE && PROFILE.name) || "", files: formFiles.filter(f => !f.busy), theme: t, tickets_on: $("f-tix").checked, ticket_price: Number($("f-tprice").value) || 0 };
   const pv = themeVars(t, false), btn = styleOf(themeVars({ button: t.button }, false));
   $("f-preview").innerHTML = `<p class="note" style="margin:0">On the event list</p>${card(fake)}
@@ -1983,7 +2007,7 @@ async function renderMine(){
 /* ============================================================
    OWNER REVIEW CHECKLIST
    ============================================================ */
-const CHECKS = ["Event name and description are appropriate (no hate, harassment, adult or illegal content)", "It's a real event with a real date and place", "Photos and flyers are appropriate", "No spam, scams or misleading prices", "Ticket price and payment link look legitimate (or no tickets)", "Contact info looks legitimate"];
+const CHECKS = ["Event name and description are appropriate (no hate, harassment, sexually explicit or illegal content)", "The age requirement fits the event (cigars, alcohol, strip clubs and similar)", "It's a real event with a real date and place", "Photos and flyers are appropriate", "No spam, scams or misleading prices", "Ticket price and payment link look legitimate (or no tickets)", "Contact info looks legitimate"];
 async function refreshReviewBadge(){
   if (!IS_ADMIN) { $("review-btn").hidden = true; return; }
   try { const { events } = await api.reviewData(); const n = events.filter(e => !e.reviewed).length; $("review-count").textContent = n; $("review-count").hidden = !n; $("review-btn").hidden = false; } catch (e) {}
@@ -1999,7 +2023,7 @@ async function renderReview(){
       <p class="meta" style="margin:0">${hostLine(e)}</p>
       ${(d.reports && d.reports[e.id] || []).length ? `<div class="rpt"><b>Reported ${d.reports[e.id].length} ${d.reports[e.id].length === 1 ? "time" : "times"}</b>${d.reports[e.id].slice(0, 5).map(r => `<span>${esc(r.reason)}${r.details ? ": " + esc(r.details) : ""}</span>`).join("")}</div>` : ""}
       ${e.tickets_on ? `<p class="meta" style="margin:0">Tickets ${esc(money(e.ticket_price))}${e.ticket_limit ? ", " + esc(e.ticket_limit) + " available" : ""} · ${e.ticket_link ? `pays at <span style="user-select:all;overflow-wrap:anywhere">${esc(e.ticket_link)}</span>` : "pay at the door"}</p>` : ""}
-      ${e.description ? `<p class="desc" style="font-size:14px;max-height:9em;overflow:auto">${esc(e.description)}</p>` : ""}
+      ${ageOf(e) ? `<p class="meta"><b>Age requirement: ${ageOf(e)}+</b></p>` : '<p class="meta">No age requirement set</p>'}${descOf(e) ? `<p class="desc" style="font-size:14px;max-height:9em;overflow:auto">${esc(descOf(e))}</p>` : ""}
       ${images(e).length ? `<div class="gallery">${images(e).slice(0, 4).map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="" loading="lazy"></a>`).join("")}</div>` : ""}
       <ul>${CHECKS.map((c, i) => `<li><label class="check"><input type="checkbox" data-chk> ${esc(c)}</label></li>`).join("")}</ul>
       <div class="row"><button type="button" class="btn" data-act="ok">Looks good</button><button type="button" class="ghost" data-act="hide">Hide it</button><button type="button" class="ghost danger" data-act="del">Delete</button></div>
@@ -2220,8 +2244,6 @@ $("share-site").addEventListener("click", async () => {
   if (CAME_FOR_RESET) setTimeout(() => { if (!RESETTING && USER) openReset(); }, 1500);
   document.querySelectorAll("[data-site-name]").forEach(x => x.textContent = SITE_TITLE || CFG.SHOP_NAME || "This site");
   if (CFG.CONTACT_EMAIL) { const c = $("terms-contact"); c.textContent = "email "; const a = document.createElement("a"); a.href = "mailto:" + CFG.CONTACT_EMAIL; a.textContent = CFG.CONTACT_EMAIL; c.appendChild(a); }
-  try { if (!localStorage.getItem("ce.age21")) $("agebar").hidden = false; } catch (e) { $("agebar").hidden = false; }
-  $("age-ok").addEventListener("click", () => { $("agebar").hidden = true; try { localStorage.setItem("ce.age21", "1"); } catch (e) {} });
   await loadEvents();
   await onUser(await api.user());
   route();
